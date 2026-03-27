@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tubipunizzz | Tubi VTuber</title>
+  <meta name="description" content="Pagina ufficiale di Tubipunizzz / Tubi VTuber." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--bg:#07070a;--panel:rgba(13,13,18,0.76);--stroke:rgba(255,255,255,0.10);--text:#ffffff;--muted:#cbc9d3;--cyan:#25F4EE;--pink:#FE2C55;--gold:#ffd9a0;--shadow:0 18px 60px rgba(0,0,0,0.45)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{min-height:100vh;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(4,4,8,0.82), rgba(7,7,12,0.88)),url("assets/tubi-background.png") 34% center / cover no-repeat;z-index:-2}
+    body::after{content:"";position:fixed;inset:0;background:radial-gradient(circle at top left, rgba(37,244,238,0.07), transparent 25%),radial-gradient(circle at top right, rgba(254,44,85,0.07), transparent 24%),radial-gradient(circle at bottom center, rgba(138,108,255,0.07), transparent 30%);z-index:-1;pointer-events:none}
+    .page{width:min(100%,720px);margin:0 auto;padding:26px 16px 40px}
+    .hero,.section{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--stroke);box-shadow:var(--shadow);border-radius:32px}
+    .hero{position:relative;padding:28px 20px 22px;overflow:hidden}
+    .glow{position:absolute;border-radius:999px;filter:blur(32px);opacity:.28;pointer-events:none}
+    .glow.cyan{width:180px;height:180px;background:rgba(37,244,238,.32);top:-60px;left:-40px}
+    .glow.pink{width:170px;height:170px;background:rgba(254,44,85,.24);right:-40px;bottom:-50px}
+    .avatar-wrap{width:136px;height:136px;margin:0 auto 16px;position:relative}
+    .avatar-wrap::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink));transform:rotate(-9deg);box-shadow:0 0 28px rgba(37,244,238,.18),0 0 28px rgba(254,44,85,.18)}
+    .avatar-wrap::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#0d0d12;transform:rotate(8deg)}
+    .avatar{position:absolute;inset:13px;width:calc(100% - 26px);height:calc(100% - 26px);border-radius:50%;object-fit:cover;z-index:2;border:2px solid rgba(255,255,255,.10);background:#15151d}
+    .badge{display:flex;width:max-content;margin:0 auto 12px;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:var(--muted);font-size:13px;position:relative;z-index:1}
+    .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink))}
+    h1{text-align:center;font-size:clamp(31px,7vw,44px);line-height:1;font-weight:800;letter-spacing:-0.05em;position:relative;z-index:1}
+    .subtitle{max-width:420px;margin:12px auto 18px;text-align:center;color:var(--muted);line-height:1.65;font-size:15px;position:relative;z-index:1}
+    .highlight{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .stat{padding:14px 10px;text-align:center;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .stat strong{display:block;font-size:16px;margin-bottom:4px}.stat span{font-size:12px;color:var(--muted)}
+    .section{margin-top:16px;padding:18px}.section h2{font-size:18px;margin-bottom:12px;letter-spacing:-0.02em}.section p{color:var(--muted);font-size:14px;line-height:1.7}
+    .links{display:grid;gap:12px}
+    .link-card,.disabled-card{border-radius:22px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:78px}
+    .link-card{text-decoration:none;color:var(--text);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    .link-card:hover{transform:translateY(-2px);border-color:rgba(37,244,238,.35);background:linear-gradient(180deg, rgba(37,244,238,.10), rgba(254,44,85,.08))}
+    .disabled-card{opacity:.86}.link-left{display:flex;gap:12px;align-items:center;min-width:0}
+    .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#11131a;border:1px solid rgba(255,255,255,.10);flex-shrink:0}
+    .icon i{font-size:22px;line-height:1}.link-title{font-size:15px;font-weight:700}.link-desc{color:var(--muted);font-size:12px;margin-top:3px}.arrow{font-size:22px;opacity:.72;flex-shrink:0}
+    .tag{font-size:12px;font-weight:700;color:#111;background:linear-gradient(90deg,var(--cyan),#aaf3ff);padding:7px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+    .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .mini-btn,.mini-btn-disabled,.game-btn{padding:13px 12px;border-radius:18px;text-align:center;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.10)}
+    .mini-btn{text-decoration:none;color:var(--text);background:rgba(255,255,255,.05)}
+    .mini-btn:hover{background:rgba(255,255,255,.09)}
+    .mini-btn-disabled{color:var(--muted);background:rgba(255,255,255,.04)}
+    .game-btn{cursor:pointer;background:linear-gradient(90deg, rgba(37,244,238,.14), rgba(254,44,85,.14));color:var(--text)}
+    .game-btn:hover{border-color:rgba(37,244,238,.35)}
+
+    .game-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.70);backdrop-filter:blur(8px);z-index:50}
+    .game-modal.show{display:flex}
+    .game-modal-panel{width:min(100%,980px);max-height:92vh;overflow:auto;border-radius:30px;background:rgba(12,12,18,.94);border:1px solid rgba(255,255,255,.10);box-shadow:0 22px 80px rgba(0,0,0,.55);padding:18px;user-select:none;-webkit-user-select:none}
+    .game-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .game-modal-head h2{margin-bottom:6px}.game-modal-head p{color:var(--muted);font-size:14px;line-height:1.6}
+    .close-btn{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.06);color:var(--text);font-size:28px;cursor:pointer;flex-shrink:0}
+    .game-top{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .game-stat{padding:12px 10px;text-align:center;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .game-stat strong{display:block;font-size:16px;margin-bottom:4px}.game-stat span{font-size:12px;color:var(--muted)}
+    .wanted-board{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 16px;padding:16px;border-radius:22px;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.10)}
+    .wanted-label{font-size:28px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.25)}
+    .wanted-target-card{display:flex;align-items:center;gap:14px}
+    .wanted-target-frame{width:86px;height:86px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);border:2px solid rgba(255,217,160,.45);box-shadow:0 8px 20px rgba(0,0,0,.22);flex-shrink:0}
+    .wanted-target-frame img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;-webkit-user-drag:none;user-select:none;pointer-events:none}
+    .wanted-target-name{font-size:22px;font-weight:800;letter-spacing:-0.03em}
+    .bounce-box{position:relative;height:430px;border-radius:24px;border:1px solid rgba(255,255,255,.10);overflow:hidden;background:radial-gradient(circle at top left, rgba(37,244,238,.10), transparent 25%),radial-gradient(circle at bottom right, rgba(254,44,85,.10), transparent 28%),linear-gradient(180deg, rgba(12,12,18,.96), rgba(8,8,13,.96));user-select:none;-webkit-user-select:none}
+    .bounce-box::before{content:"";position:absolute;inset:14px;border-radius:18px;border:1px dashed rgba(255,255,255,.08);pointer-events:none}
+    .sprite{position:absolute;width:58px;height:58px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer;transition:transform .12s ease;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+    .sprite:hover{transform:scale(1.06)}
+    .sprite img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;pointer-events:none;-webkit-user-drag:none;user-select:none}
+    .sprite.correct{outline:3px solid rgba(37,244,238,.8)}
+    .sprite.wrong{outline:3px solid rgba(254,44,85,.8)}
+    .game-hint{position:absolute;left:50%;top:20px;transform:translateX(-50%);padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);font-size:13px;color:var(--muted);z-index:100;white-space:nowrap}
+    .game-controls{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+    .game-note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px}
+    .countdown-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,8,14,.55);z-index:120;font-size:76px;font-weight:800;letter-spacing:-0.04em;text-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .countdown-overlay.show{display:flex}
+    footer{text-align:center;color:#b0aebb;font-size:12px;margin-top:16px;padding-bottom:10px}
+
+    @media (max-width:700px){.game-top{grid-template-columns:1fr 1fr}}
+    @media (max-width:600px){
+      .wanted-board{flex-direction:column;align-items:center;text-align:center}
+      .wanted-target-card{flex-direction:column}
+      .game-modal-panel{padding:14px}
+      .bounce-box{height:360px}
+      .sprite{width:46px;height:46px}
+      .countdown-overlay{font-size:58px}
+    }
+    @media (max-width:480px){
+      body::before{background:linear-gradient(rgba(4,4,8,0.84), rgba(7,7,12,0.90)),url("assets/tubi-background.png") 30% center / cover no-repeat}
+      .stats,.cta-row{grid-template-columns:1fr}
+      .hero{padding:24px 16px 18px}
+      .section{padding:16px}
+      .game-hint{white-space:normal;max-width:90%}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="glow cyan"></div><div class="glow pink"></div>
+      <div class="avatar-wrap"><img class="avatar" src="assets/tubi-avatar.png" alt="Avatar di Tubi VTuber"></div>
+      <div class="badge"><span class="dot"></span> Pagina ufficiale VTuber</div>
+      <h1>Tubipunizzz</h1>
+      <p class="subtitle">aka <span class="highlight">Tubi VTuber</span> · link ufficiali, clip, live e aggiornamenti in un solo posto.</p>
+      <div class="stats">
+        <div class="stat"><strong>TikTok</strong><span>video e clip</span></div>
+        <div class="stat"><strong>YouTube</strong><span>contenuti e shorts</span></div>
+        <div class="stat"><strong>Mini Game</strong><span>wanted mode</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Chi è Tubi</h2>
+      <p>Tubi è un VTuber dal vibe dark-neon con un'identità anime riconoscibile. Questa pagina fa da hub centrale: chi arriva qui trova subito i profili ufficiali, il mini gioco e i futuri link extra.</p>
+    </section>
+
+<section class="section">
+  <h2>Link ufficiali</h2>
+  <div class="links">
+    <a class="link-card" href="https://www.tiktok.com/@tubipunizzz?_r=1&_t=ZN-951NEc71zhG" target="_blank" rel="noopener noreferrer">
+      <div class="link-left"><div class="icon"><i class="fa-brands fa-tiktok"></i></div><div><div class="link-title">TikTok</div><div class="link-desc">Profilo ufficiale Tubipunizzz</div></div></div><div class="arrow">›</div>
+    </a>
+    <a class="link-card" href="https://youtube.com/@tubopuni?si=ghA7ri9xPD5V1JLh" target="_blank" rel="noopener noreferrer">
+      <div class="link-left"><div class="icon"><i class="fa-brands fa-youtube"></i></div><div><div class="link-title">YouTube</div><div class="link-desc">Canale ufficiale e video</div></div></div><div class="arrow">›</div>
+    </a>
+    <div class="disabled-card"><div class="link-left"><div class="icon"><i class="fa-brands fa-twitch"></i></div><div><div class="link-title">Twitch</div><div class="link-desc">Working progress</div></div></div><div class="tag">WIP</div></div>
+    <a class="link-card" href="https://www.instagram.com/tubo.puni?igsh=eXMzbXNjMTlkeGVn&utm_source=qr" target="_blank" rel="noopener noreferrer"><div class="link-left"><div class="icon"><i class="fa-brands fa-instagram"></i></div><div><div class="link-title">Instagram</div><div class="link-desc">Profilo ufficiale Tubo Puni</div></div></div><div class="arrow">›</div></a>
+    <div class="disabled-card"><div class="link-left"><div class="icon"><i class="fa-brands fa-discord"></i></div><div><div class="link-title">Discord</div><div class="link-desc">Working progress</div></div></div><div class="tag">WIP</div></div>
+  </div>
+  <div class="cta-row">
+    <div class="mini-btn-disabled">Donazioni · Working progress</div>
+    <a class="mini-btn" href="mailto:workingprogress@example.com">Contatti · Working progress</a>
+  </div>
+</section>
+
+    <section class="section">
+      <h2>Mini gioco</h2>
+      <p>Premi il pulsante e si apre una stanza arcade. Parte un conto alla rovescia 3, 2, 1, start, poi comincia il round. Il ritmo iniziale è leggermente più lento.</p>
+      <div class="cta-row">
+        <button id="openGameModal" class="game-btn" type="button">Avvia gioco</button>
+        <div class="mini-btn-disabled">Modalità arcade semplice</div>
+      </div>
+    </section>
+
+    <div id="gameModal" class="game-modal" aria-hidden="true">
+      <div class="game-modal-panel">
+        <div class="game-modal-head">
+          <div>
+            <h2>Tubi Wanted Hunt</h2>
+            <p>Trova l'unico bersaglio giusto prima che il timer finisca. Se vinci, il round dopo parte in automatico.</p>
+          </div>
+          <button id="closeGameModal" class="close-btn" type="button" aria-label="Chiudi">×</button>
+        </div>
+
+        <div class="game-top">
+          <div class="game-stat"><strong id="targetPreview">🎯</strong><span>Bersaglio</span></div>
+          <div class="game-stat"><strong id="roundStatus">Pronto</strong><span>Stato</span></div>
+          <div class="game-stat"><strong id="winsCount">0</strong><span>Score</span></div>
+          <div class="game-stat"><strong id="bestStreak">0</strong><span>Miglior serie</span></div>
+          <div class="game-stat"><strong id="timerCount">10</strong><span>Timer</span></div>
+        </div>
+
+        <div class="wanted-board">
+          <div class="wanted-label">WANTED</div>
+          <div class="wanted-target-card">
+            <div class="wanted-target-frame"><img id="targetImage" src="assets/pop-cat.jpg" alt="bersaglio wanted"></div>
+            <div class="wanted-target-name" id="targetName">?</div>
+          </div>
+        </div>
+
+        <div id="gameBox" class="bounce-box">
+          <div class="game-hint" id="gameHint">Clicca “Avvia gioco” per partire</div>
+          <div id="countdownOverlay" class="countdown-overlay">3</div>
+        </div>
+
+        <div class="game-controls">
+          <button id="retryGame" class="game-btn" type="button" style="display:none;">Riprova</button>
+        </div>
+
+        <p class="game-note">Le immagini non si possono più trascinare o selezionare, così il click sul quadrotto è più preciso.</p>
+      </div>
+    </div>
+
+    <footer>© <span id="year"></span> Tubipunizzz · Tubi VTuber</footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const gameModal = document.getElementById('gameModal');
+    const openGameModal = document.getElementById('openGameModal');
+    const closeGameModal = document.getElementById('closeGameModal');
+    const gameBox = document.getElementById('gameBox');
+    const retryGameBtn = document.getElementById('retryGame');
+    const targetNameEl = document.getElementById('targetName');
+    const targetPreviewEl = document.getElementById('targetPreview');
+    const targetImageEl = document.getElementById('targetImage');
+    const roundStatusEl = document.getElementById('roundStatus');
+    const winsCountEl = document.getElementById('winsCount');
+    const bestStreakEl = document.getElementById('bestStreak');
+    const timerCountEl = document.getElementById('timerCount');
+    const gameHint = document.getElementById('gameHint');
+    const countdownOverlay = document.getElementById('countdownOverlay');
+
+    const allSprites = [
+      { name: 'Pop Cat', src: 'assets/pop-cat.jpg' },
+      { name: 'Pepa', src: 'assets/pepa.jpg' },
+      { name: 'Duck', src: 'assets/duck.jpg' },
+      { name: 'Shark', src: 'assets/shark.jpg' },
+      { name: 'Rigby', src: 'assets/rigby.jpg' },
+      { name: 'Shrek', src: 'assets/shrek.jpg' },
+      { name: 'Frog Naruto', src: 'assets/frog-naruto.jpg' },
+      { name: 'Among Us', src: 'assets/amongus.jpg' },
+      { name: 'Doge', src: 'assets/doge.jpg' },
+      { name: 'Pou', src: 'assets/pou.jpg' },
+      { name: 'Strawberry', src: 'assets/strawberry.jpg' },
+      { name: 'Gnome', src: 'assets/gnome.jpg' },
+      { name: 'Star', src: 'assets/star.jpg' },
+      { name: 'Squidward', src: 'assets/squidward.jpg' }
+    ];
+
+    let sprites = [];
+    let target = null;
+    let running = false;
+    let animationId = null;
+    let wins = 0;
+    let best = Number(localStorage.getItem('tubi_pixel_best_v4') || 0);
+    let roundTimer = null;
+    let timeLeft = 10;
+    let autoNextTimeout = null;
+    let countdownTimeout = null;
+
+    bestStreakEl.textContent = best;
+    winsCountEl.textContent = wins;
+    timerCountEl.textContent = timeLeft;
+
+    function currentSpeedBoost() {
+      return Math.floor(wins / 4) * 0.12;
+    }
+
+    function updateRoundStatus(text) {
+      roundStatusEl.textContent = text;
+    }
+
+    function openModal() {
+      gameModal.classList.add('show');
+      gameModal.setAttribute('aria-hidden', 'false');
+      retryGameBtn.style.display = 'none';
+      startCountdownThenRound();
+    }
+
+    function closeModal() {
+      gameModal.classList.remove('show');
+      gameModal.setAttribute('aria-hidden', 'true');
+      stopRound();
+      clearSprites();
+      clearTimeout(autoNextTimeout);
+      clearTimeout(countdownTimeout);
+      countdownOverlay.classList.remove('show');
+    }
+
+    function stopRound() {
+      running = false;
+      cancelAnimationFrame(animationId);
+      animationId = null;
+      clearInterval(roundTimer);
+      roundTimer = null;
+      clearTimeout(countdownTimeout);
+    }
+
+    function clearSprites() {
+      sprites.forEach(sprite => sprite.el.remove());
+      sprites = [];
+    }
+
+    function chooseTarget() {
+      target = allSprites[Math.floor(Math.random() * allSprites.length)];
+      targetNameEl.textContent = target.name;
+      targetPreviewEl.textContent = target.name;
+      targetImageEl.src = target.src;
+      targetImageEl.alt = target.name;
+      gameHint.textContent = 'Trova e clicca: ' + target.name;
+    }
+
+    function shuffled(array) {
+      const a = array.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function createSprite(data, isTarget=false) {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'sprite';
+      el.setAttribute('aria-label', data.name);
+      el.innerHTML = '<img src="' + data.src + '" alt="' + data.name + '" draggable="false">';
+
+      const size = window.innerWidth < 600 ? 46 : 58;
+      const x = 10 + Math.random() * Math.max(20, gameBox.clientWidth - size - 20);
+      const y = 54 + Math.random() * Math.max(20, gameBox.clientHeight - size - 64);
+      const baseBoost = currentSpeedBoost();
+      const dx = (Math.random() > 0.5 ? 1 : -1) * (0.75 + Math.random() * 1.25 + baseBoost);
+      const dy = (Math.random() > 0.5 ? 1 : -1) * (0.70 + Math.random() * 1.15 + baseBoost);
+      const z = 1 + Math.floor(Math.random() * 20);
+
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.zIndex = String(z);
+      el.addEventListener('click', () => onSpriteClick(el, isTarget));
+      el.addEventListener('dragstart', (e) => e.preventDefault());
+      gameBox.appendChild(el);
+
+      return { el, x, y, dx, dy, size };
+    }
+
+    function setTimer(seconds) {
+      timeLeft = seconds;
+      timerCountEl.textContent = timeLeft;
+      clearInterval(roundTimer);
+      roundTimer = setInterval(() => {
+        timeLeft -= 1;
+        timerCountEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          loseRound('Tempo finito');
+        }
+      }, 1000);
+    }
+
+    function buildRound() {
+      clearTimeout(autoNextTimeout);
+      stopRound();
+      clearSprites();
+      retryGameBtn.style.display = 'none';
+      chooseTarget();
+
+      const decoysPool = shuffled(allSprites.filter(s => s.name !== target.name));
+      const crowd = [];
+      for (let i = 0; i < 28; i++) {
+        crowd.push(decoysPool[i % decoysPool.length]);
+      }
+      crowd.push(target);
+
+      const mixed = shuffled(crowd);
+      let targetInserted = false;
+      mixed.forEach(item => {
+        const isTarget = item.name === target.name && !targetInserted;
+        if (isTarget) targetInserted = true;
+        sprites.push(createSprite(item, isTarget));
+      });
+
+      updateRoundStatus('Cerca');
+      running = true;
+      setTimer(10);
+      loop();
+    }
+
+    function startCountdownThenRound() {
+      stopRound();
+      clearSprites();
+      retryGameBtn.style.display = 'none';
+      updateRoundStatus('Countdown');
+      gameHint.textContent = 'Preparati...';
+      let steps = ['3', '2', '1', 'START'];
+      let i = 0;
+      countdownOverlay.textContent = steps[i];
+      countdownOverlay.classList.add('show');
+
+      const tick = () => {
+        i += 1;
+        if (i < steps.length) {
+          countdownOverlay.textContent = steps[i];
+          countdownTimeout = setTimeout(tick, i === steps.length - 1 ? 500 : 650);
+        } else {
+          countdownOverlay.classList.remove('show');
+          buildRound();
+        }
+      };
+      countdownTimeout = setTimeout(tick, 650);
+    }
+
+    function winRound(el) {
+      stopRound();
+      el.classList.add('correct');
+      wins += 1;
+      winsCountEl.textContent = wins;
+      if (wins > best) {
+        best = wins;
+        bestStreakEl.textContent = best;
+        localStorage.setItem('tubi_pixel_best_v4', String(best));
+      }
+      updateRoundStatus('Preso');
+      gameHint.textContent = 'Bersaglio trovato. Nuovo round in arrivo...';
+      autoNextTimeout = setTimeout(buildRound, 900);
+    }
+
+    function loseRound(reason) {
+      stopRound();
+      wins = 0;
+      winsCountEl.textContent = wins;
+      updateRoundStatus('Fallito');
+      gameHint.textContent = reason + '. Premi “Riprova”';
+      retryGameBtn.style.display = 'block';
+    }
+
+    function onSpriteClick(el, isTarget) {
+      if (!running) return;
+      if (isTarget) {
+        winRound(el);
+      } else {
+        el.classList.add('wrong');
+        loseRound('Hai preso quello sbagliato');
+      }
+    }
+
+    function loop() {
+      if (!running) return;
+      const width = gameBox.clientWidth;
+      const height = gameBox.clientHeight;
+
+      sprites.forEach(sprite => {
+        sprite.x += sprite.dx;
+        sprite.y += sprite.dy;
+
+        if (sprite.x <= 2 || sprite.x + sprite.size >= width - 2) {
+          sprite.dx *= -1;
+          sprite.x = Math.max(2, Math.min(sprite.x, width - sprite.size - 2));
+        }
+        if (sprite.y <= 46 || sprite.y + sprite.size >= height - 2) {
+          sprite.dy *= -1;
+          sprite.y = Math.max(46, Math.min(sprite.y, height - sprite.size - 2));
+        }
+
+        sprite.el.style.left = sprite.x + 'px';
+        sprite.el.style.top = sprite.y + 'px';
+      });
+
+      animationId = requestAnimationFrame(loop);
+    }
+
+    openGameModal.addEventListener('click', () => {
+      if (!gameModal.classList.contains('show')) openModal();
+    });
+    closeGameModal.addEventListener('click', closeModal);
+    gameModal.addEventListener('click', (e) => {
+      if (e.target === gameModal) closeModal();
+    });
+    retryGameBtn.addEventListener('click', startCountdownThenRound);
+
+    document.addEventListener('keydown', (e) => {
+      if (gameModal.classList.contains('show') && e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
